@@ -182,7 +182,7 @@
                     <i class="bi bi-box-seam product-icon" style="font-size:1.5rem; color:var(--primary); opacity:.6;"></i>
                 </div>
                 <div class="product-name">{{ $product->name }}</div>
-                <div class="product-price">${{ number_format($product->price, 2) }}</div>
+                <div class="product-price">Rs {{ number_format($product->price, 2) }}</div>
                 <div class="product-stock">Stock: {{ $product->quantity }}</div>
             </div>
             @endforeach
@@ -207,7 +207,7 @@
             <div class="cart-footer">
                 <div class="cart-total">
                     <span>Total</span>
-                    <span id="cartTotal">$0.00</span>
+                    <span id="cartTotal">Rs 0.00</span>
                 </div>
                 <button class="btn btn-primary w-100 py-2" id="checkoutBtn" onclick="processCheckout()" disabled>
                     <i class="bi bi-credit-card me-1"></i> Process Sale
@@ -225,10 +225,11 @@
         </div>
         <h5 class="fw-bold mb-1">Sale Complete!</h5>
         <p class="text-muted mb-1" style="font-size:.9rem;">Transaction #<span id="saleId"></span></p>
-        <p class="fw-bold mb-3" style="font-size:1.4rem; color:var(--primary);">Total: $<span id="saleTotal"></span></p>
+        <p class="fw-bold mb-3" style="font-size:1.4rem; color:var(--primary);">Total: Rs<span id="saleTotal"></span></p>
         <button class="btn btn-primary px-4 py-2" onclick="closeSaleModal()">
             <i class="bi bi-plus-lg me-1"></i> New Sale
         </button>
+        
     </div>
 </div>
 
@@ -296,7 +297,7 @@
                 <i class="bi bi-cart-x" style="font-size:2.5rem;"></i>
                 <p class="mt-2 mb-0" style="font-size:.85rem;">No items in cart.<br>Click a product to add it.</p>
             </div>`;
-            totalEl.textContent = '$0.00';
+            totalEl.textContent = 'Rs 0.00';
             checkoutBtn.disabled = true;
             return;
         }
@@ -318,13 +319,13 @@
                            onchange="updateQty(${id}, this.value)">
                     <button class="btn btn-sm btn-outline-secondary" style="padding:0 .4rem; border-radius:6px; font-size:.75rem;" onclick="updateQty(${id}, ${item.qty + 1})">+</button>
                 </div>
-                <div class="item-subtotal">$${subtotal.toFixed(2)}</div>
+                <div class="item-subtotal">Rs ${subtotal.toFixed(2)}</div>
                 <button class="item-remove" onclick="removeItem(${id})"><i class="bi bi-x-lg"></i></button>
             </div>`;
         });
 
         body.innerHTML = html;
-        totalEl.textContent = '$' + total.toFixed(2);
+        totalEl.textContent = 'Rs ' + total.toFixed(2);
         checkoutBtn.disabled = false;
     }
 
@@ -355,10 +356,18 @@
             const data = await res.json();
 
             if (data.success) {
+
                 document.getElementById('saleId').textContent = data.sale_id;
                 document.getElementById('saleTotal').textContent = data.total;
                 document.getElementById('successOverlay').classList.add('show');
-                showToast('Sale #' + data.sale_id + ' completed — $' + data.total, 'success');
+                showToast('Sale #' + data.sale_id + ' completed — Rs' + data.total, 'success');
+
+    // 🔥 OPEN RECEIPT + PRINT
+    const win = window.open('', '_blank'); // open first (avoid popup block)
+    win.location.href = data.receipt_url;
+    setTimeout(() => {
+        win.print();
+    }, 800);
                 cart = {};
                 renderCart();
             } else {

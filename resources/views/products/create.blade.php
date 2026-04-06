@@ -29,7 +29,7 @@
 
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label for="price" class="form-label">Price ($) <span class="text-danger">*</span></label>
+                        <label for="price" class="form-label">Price (Rs) <span class="text-danger">*</span></label>
                         <input type="number" step="0.01" min="0" class="form-control @error('price') is-invalid @enderror"
                                id="price" name="price" value="{{ old('price') }}" required placeholder="0.00">
                         @error('price')

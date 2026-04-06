@@ -61,7 +61,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/pos', [POSController::class, 'index'])->name('pos.index');
         Route::post('/pos/search', [POSController::class, 'searchProduct'])->name('pos.search');
         Route::post('/pos/checkout', [POSController::class, 'checkout'])->name('pos.checkout');
-        Route::get('/receipt/{id}', [ReceiptController::class, 'show'])->name('receipt.show');
+        Route::get('/pos/receipt/{id}', [ReceiptController::class, 'receipt'])->name('receipt.show');
     });
 
     

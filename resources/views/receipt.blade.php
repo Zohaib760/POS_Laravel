@@ -34,27 +34,58 @@
   <div class="receipt bg-white w-80 rounded-2xl shadow-xl p-5 text-sm">
     <!-- Header -->
     <div class="text-center border-b pb-3">
-      <h1 class="text-lg font-bold">{{ config('app.name', 'My Store') }}</h1>
+      <h1 class="text-lg font-bold">Hassan General Store</h1>
       <p class="text-xs text-gray-500">Inventory POS System</p>
       <p class="text-xs text-gray-400">Date: {{ now()->format('d M Y, h:i A') }}</p>
     </div>
+  
+     
 
+     
     <!-- Items -->
-    <div class="mt-3 space-y-1">
+    {{-- <div class="mt-3 space-y-1">
       @php $subtotal = 0; @endphp
 
       @foreach($products as $product)
         @php
-          $lineTotal = $product->price * $product->quantity;
+          $lineTotal = $product->unit_price * $product->quantity;
           $subtotal += $lineTotal;
         @endphp
-
+       
         <div class="flex justify-between">
           <span>{{ $product->name }} x{{ $product->quantity }}</span>
           <span>{{ number_format($lineTotal, 2) }}</span>
         </div>
       @endforeach
-    </div>
+    </div> --}}
+
+    <table class="w-full text-xs mt-3">
+  <thead>
+    <tr class="border-b">
+      <th class="text-left">Item</th>
+      <th class="text-center">Qty</th>
+      <th class="text-right">Price</th>
+      <th class="text-right">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    @php $subtotal = 0; @endphp
+
+    @foreach($products as $product)
+      @php
+        $lineTotal = $product->unit_price * $product->quantity;
+        $subtotal += $lineTotal;
+      @endphp
+
+      <tr>
+        <td class="text-left">{{ $product->name }}</td>
+        <td class="text-center">{{ $product->quantity }}</td>
+        <td class="text-right">Rs {{ number_format($product->unit_price, 2) }}</td>
+        <td class="text-right">Rs {{ number_format($lineTotal, 2) }}</td>
+      </tr>
+    @endforeach
+  </tbody>
+</table>
 
     <!-- Divider -->
     <div class="border-t my-2"></div>
@@ -82,12 +113,12 @@
     </div>
 
     <!-- Payment -->
-    @php
+    {{-- @php
       $paid = $paid ?? 0;
       $change = $paid - $total;
-    @endphp
+    @endphp --}}
 
-    <div class="border-t mt-2 pt-2">
+    {{-- <div class="border-t mt-2 pt-2">
       <div class="flex justify-between">
         <span>Paid</span>
         <span>{{ number_format($paid, 2) }}</span>
@@ -96,7 +127,7 @@
         <span>Change</span>
         <span>{{ number_format($change, 2) }}</span>
       </div>
-    </div>
+    </div> --}}
 
     <!-- Footer -->
     <div class="text-center mt-3 text-xs">

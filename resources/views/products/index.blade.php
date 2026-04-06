@@ -55,7 +55,7 @@
                             <span class="text-muted">—</span>
                         @endif
                     </td>
-                    <td class="fw-medium">${{ number_format($product->price, 2) }}</td>
+                    <td class="fw-medium">Rs {{ number_format($product->price, 2) }}</td>
                     <td>{{ $product->quantity }}</td>
                     <td>
                         @if($product->quantity == 0)
@@ -92,9 +92,6 @@
         </table>
     </div>
     @if($products->hasPages())
-    {{-- <div class="p-3 border-top">
-        {{ $products->withQueryString()->links() }}
-    </div> --}}
 
     <div class="p-3 border-top">
     {{ $products->withQueryString()->links('pagination::bootstrap-5') }}

@@ -1,33 +1,40 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
  use App\Models\Order;
+ use Illuminate\Support\Facades\DB;
 
 
 class ReceiptController extends Controller
 {
 
-    //
-   
-public function show($id)
+public function receipt($sale_id)
 {
-    $order = Order::with('products')->findOrFail($id);
+    // Get sale items
+    // $items = DB::table('sale_items')
+    //     ->where('sale_id', $sale_id)
+    //     ->get();
 
-    // prepare products for your blade
-    $products = $order->products->map(function ($item) {
-        return (object)[
-            'name' => $item->name,
-            'price' => $item->pivot->price,
-            'quantity' => $item->pivot->quantity,
-        ];
-    });
+    $items = DB::table('sale_items')
+    ->join('products', 'sale_items.product_id', '=', 'products.id')
+    ->where('sale_items.sale_id', $sale_id)
+    ->select(
+        'products.name as name',
+        'sale_items.product_id',
+        'sale_items.quantity',
+        'sale_items.unit_price'
+    )
+    ->get();
 
+    // Optional: get sale info (paid, total, etc.)
+    $sale = DB::table('sales')
+        ->where('id', $sale_id)
+        ->first();
+//    return "<h1>Receipt</h1>";
     return view('receipt', [
-        'products' => $products,
-        'paid' => $order->paid_amount
+        'products' => $items,
+        'paid' => $sale->paid ?? 0,
     ]);
 }
 }
-

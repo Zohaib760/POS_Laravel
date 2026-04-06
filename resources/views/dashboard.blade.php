@@ -23,7 +23,7 @@
                     <i class="bi bi-currency-dollar"></i>
                 </div>
             </div>
-            <p class="stat-value">${{ number_format($todayRevenue, 2) }}</p>
+            <p class="stat-value">{{ number_format($todayRevenue, 2) }}</p>
             <p class="stat-label">Today's Revenue</p>
         </div>
     </div>

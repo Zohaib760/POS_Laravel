@@ -8,6 +8,8 @@ use App\Models\SaleItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\ReceiptController;
+use App\Http\Controllers\ReportController;
+
 
 class POSController extends Controller
 {
@@ -80,6 +82,7 @@ class POSController extends Controller
 
                     $saleItems[] = [
                         'product_id' => $product->id,
+                        // 'product_name' => $product->name,
                         'quantity'   => $item['quantity'],
                         'unit_price' => $product->price,
                         'subtotal'   => $subtotal,
@@ -102,15 +105,23 @@ class POSController extends Controller
 
                 return $sale;
             });
-                
-            return redirect()->route('receipt.show', $sale->id);
-             
+
+
+            // Redirect to receipt page after successful checkout
             return response()->json([
                 'success' => true,
                 'message' => 'Sale completed successfully!',
                 'sale_id' => $sale->id,
                 'total'   => number_format($sale->total_amount, 2),
-            ]);
+                'receipt_url' => route('receipt.show', $sale->id),    
+            ],);
+            
+            // return response()->json([
+            //     'success' => true,
+            //     'message' => 'Sale completed successfully!',
+            //     'sale_id' => $sale->id,
+            //     'total'   => number_format($sale->total_amount, 2),
+            // ]);
 
             
             
